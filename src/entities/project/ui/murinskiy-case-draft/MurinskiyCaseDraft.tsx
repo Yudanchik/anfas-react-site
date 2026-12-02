@@ -20,6 +20,7 @@ import {
   type CasePhoto,
 } from '@/entities/project/model/murinskiy-case.data'
 import type { Project } from '@/entities/project/model/project.types'
+import { ProjectNextSteps } from '@/entities/project/ui/project-next-steps/ProjectNextSteps'
 import {
   isProjectContentPreview,
   canPreviewProjectContent,
@@ -454,6 +455,7 @@ export function MurinskiyCaseDraft({ project }: { project: Project }) {
           </section>
         ) : null}
         <div className={styles.form} id="case-contact">
+          <ProjectNextSteps slug={project.slug} />
           <OpenLeadForm
             defaultService="individual"
             title={

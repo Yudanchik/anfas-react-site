@@ -1,5 +1,9 @@
 ﻿import { useState } from 'react'
+import { useLoaderData } from 'react-router'
 
+import { projectRepository } from '@/entities/project/api'
+import { getResidentialProjectExamples } from '@/entities/project/model/project-examples'
+import { ProjectExamples } from '@/widgets/project-examples/ProjectExamples'
 import { HomeContact } from '@/widgets/home/contact'
 import { HomeFaq } from '@/widgets/home/faq'
 import { HomeHero } from '@/widgets/home/hero'
@@ -25,7 +29,12 @@ export const meta = () =>
     path: '/',
   })
 
+export async function loader() {
+  return { projects: getResidentialProjectExamples(await projectRepository.getAll()) }
+}
+
 export default function HomeRoute() {
+  const { projects } = useLoaderData<typeof loader>()
   const [openFaq, setOpenFaq] = useState(0)
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -60,6 +69,7 @@ export default function HomeRoute() {
 
       {/* 05: выбор тарифов */}
       <HomePaths />
+      <ProjectExamples projects={projects} context="home" />
 
       {/* 06: калькулятор */}
       <HomePackageCalculator />
