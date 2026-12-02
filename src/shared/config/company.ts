@@ -21,7 +21,8 @@ export const company = {
   telegramHref: 'https://t.me/anfas_remont',
   youtubeHref: 'https://www.youtube.com/@anfas_remont',
   instagramHref: 'https://www.instagram.com/anfas_remont/',
-  foundedYear: '2012',
+  brandFoundedYear: '2012',
+  teamInSpbSinceYear: '2016',
   warranty: { finishingMonths: 24, engineeringMonths: 36 },
   legalOwner: 'ООО «АНФАС»',
   legalInn: '7838108397',
@@ -29,7 +30,7 @@ export const company = {
   legalRegLabel: 'ОГРН',
   legalRegNumber: '1227800123418',
   legalOgrnip: '1227800123418',
-  legalAddress: '190005, Санкт-Петербург, наб. Обводного канала, д. 118АХ, офис 15С',
+  legalAddress: '190005, Санкт-Петербург, наб. Обводного канала, д. 118А, лит. Х, пом. 115',
   legalProfileHref: 'https://www.rusprofile.ru/id/1227800123418',
 } as const
 
