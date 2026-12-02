@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useLoaderData } from 'react-router'
+import { Link, useLoaderData, useLocation } from 'react-router'
 
 import { projectRepository } from '@/entities/project/api'
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
@@ -13,6 +13,7 @@ import { SectionHeader } from '@/widgets/home/ui'
 import { PricesHero, PricesSeoNote } from '@/widgets/prices'
 
 import styles from './PriceThanksRoute.module.scss'
+import { priceThanksContent } from './content'
 
 export async function loader() {
   const projects = await projectRepository.getAll()
@@ -22,27 +23,12 @@ export async function loader() {
 
 export const meta = () =>
   createSeoMeta({
-    title: 'Заявка на прайс-лист принята — Анфас',
+    title: 'Прайс-лист: статус заявки и доставка — Анфас',
     description:
-      'Спасибо за заявку. Мы отправили письмо со ссылкой на скачивание полного прайс-листа на ремонт квартир.',
+      'Запрос полного прайс-листа на ремонт квартир и помощь с доставкой письма со ссылкой на скачивание.',
     path: '/prices/thanks',
     robots: 'noindex, follow',
   })
-
-const nextSteps = [
-  {
-    title: 'Письмо уже в пути',
-    text: 'На указанную почту отправляется письмо со ссылкой на скачивание полного прайс-листа со всеми категориями и позициями.',
-  },
-  {
-    title: 'Проверьте папку «Спам»',
-    text: 'Если письма нет во «Входящих» через несколько минут — загляните в «Спам»: почтовые сервисы иногда ошибаются.',
-  },
-  {
-    title: 'Ссылка действует ограниченное время',
-    text: 'Скачайте файл, пока ссылка активна. Если срок истёк — запросите прайс ещё раз через ту же форму.',
-  },
-] as const
 
 const secondaryLinks = [
   {
@@ -64,6 +50,8 @@ const secondaryLinks = [
 
 export default function PriceThanksRoute() {
   const { projects } = useLoaderData<typeof loader>()
+  const { state } = useLocation()
+  const content = priceThanksContent(state)
 
   useEffect(() => {
     reachGoal('prices_thanks_view')
@@ -73,9 +61,9 @@ export default function PriceThanksRoute() {
     <main className={styles.page}>
       <PricesHero
         eyebrow="Прайс-лист Анфас"
-        title="Заявка на прайс принята"
-        titleAccent="прайс принята"
-        lead="Мы получили заявку и уже готовим письмо со ссылкой на скачивание полного прайс-листа. Обычно оно приходит в течение нескольких минут."
+        title={content.title}
+        titleAccent={content.titleAccent}
+        lead={content.lead}
       />
 
       <section className={styles.section}>
@@ -83,11 +71,11 @@ export default function PriceThanksRoute() {
           <SectionHeader
             className={styles.sectionHeader}
             label="Что дальше"
-            title="Три простых шага до полного прайса"
+            title={content.stepsTitle}
           />
 
           <div className={styles.stepsGrid}>
-            {nextSteps.map((step) => (
+            {content.steps.map((step) => (
               <article className={styles.stepCard} key={step.title} data-reveal>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -95,9 +83,17 @@ export default function PriceThanksRoute() {
             ))}
           </div>
 
+          {content.canRequest ? (
+            <div className={styles.noteSpacing}>
+              <ModalTriggerButton intent="price-list" source="prices-thanks">
+                Запросить полный прайс
+              </ModalTriggerButton>
+            </div>
+          ) : null}
+
           <div className={styles.noteSpacing}>
             <PricesSeoNote
-              title="Не нашли письмо?"
+              title={content.noteTitle}
               text={`Свяжитесь с нами по телефону ${company.phone} или на почту ${company.email} — уточним заявку и отправим прайс повторно.`}
             />
           </div>
@@ -126,7 +122,7 @@ export default function PriceThanksRoute() {
           <PageWrapper>
             <SectionHeader
               className={styles.sectionHeader}
-              label="Пока ждёте письмо"
+              label={content.projectsLabel}
               title="Посмотрите реализованные проекты"
               lead="Реальные квартиры и интерьеры: площадь, срок, бюджет и фотографии готового результата."
             />
