@@ -192,6 +192,74 @@ test('submits source with the enquiry and records success only after a successfu
   }
 })
 
+test('accepted enquiries survive client delivery failure while spam drops create no success goal', async () => {
+  const savedWindow = globalThis.window
+  const savedDocument = globalThis.document
+  const savedFetch = globalThis.fetch
+  const goals = []
+  const leadId = 'a'.repeat(24)
+  let response = { ok: true, accepted: true, leadId, priceDelivery: 'failed' }
+  try {
+    globalThis.window = {
+      location: new URL('https://anfas-remont.ru/prices/'),
+      sessionStorage: { getItem: () => null, setItem() {} },
+      ym: (...args) => goals.push(args),
+    }
+    globalThis.document = { referrer: '' }
+    globalThis.fetch = async () => new Response(JSON.stringify(response))
+    const { submitLead } = await load('src/features/brief/api/submitLead.ts')
+    const payload = { name: 'Тест', phone: '+7 (999) 000-00-00', email: 'qa@example.test', service: 'general', intent: 'price-list' }
+    const partial = await submitLead(payload)
+    assert.equal(partial.ok, true)
+    assert.equal(partial.accepted, true)
+    assert.equal(partial.priceDelivery, 'failed')
+    assert.equal(partial.leadId, leadId)
+    assert.equal(goals.length, 1)
+    assert.equal(goals[0][3].lead_id, leadId)
+    assert.equal(goals[0][3].price_delivery, 'failed')
+    assert.doesNotMatch(JSON.stringify(goals), /999|Тест|qa@/)
+
+    response = { ok: true, accepted: false }
+    const spam = await submitLead({ ...payload, company: 'spam' })
+    assert.equal(spam.ok, true)
+    assert.equal(spam.accepted, false)
+    assert.equal(goals.length, 1)
+
+    response = { ok: true, accepted: true, leadId: 'private@example.test', priceDelivery: 'sent' }
+    const clean = await submitLead(payload)
+    assert.equal(clean.leadId, undefined)
+    assert.equal(goals.length, 2)
+    assert.doesNotMatch(JSON.stringify(goals), /private|qa@|999/)
+
+    delete globalThis.window.ym
+    response = { ok: true, accepted: true, leadId, priceDelivery: 'sent' }
+    assert.equal((await submitLead(payload)).accepted, true)
+    assert.equal(goals.length, 2)
+  } finally {
+    globalThis.window = savedWindow
+    globalThis.document = savedDocument
+    globalThis.fetch = savedFetch
+  }
+})
+
+test('price status copy never claims delivery after failure or an unconfirmed direct visit', async () => {
+  const { priceThanksContent } = await load('src/routes/price-thanks/content.ts')
+  const failed = priceThanksContent({ priceDelivery: 'failed' })
+  assert.match(failed.lead, /не отправилось/)
+  assert.match(failed.lead, /Повторно заполнять форму не нужно/)
+  assert.equal(failed.canRequest, false)
+  assert.doesNotMatch(failed.steps.map((step) => step.text).join(' '), /письмо.*отправлено/i)
+  const sent = priceThanksContent({ priceDelivery: 'sent' })
+  assert.match(sent.lead, /отправили письмо/)
+  assert.equal(sent.canRequest, false)
+  for (const state of [null, {}, { priceDelivery: 'bad' }, 'sent']) {
+    const direct = priceThanksContent(state)
+    assert.equal(direct.canRequest, true)
+    assert.doesNotMatch(direct.title, /принята/)
+    assert.doesNotMatch(direct.lead, /Мы получили заявку/)
+  }
+})
+
 test('automatic acquisition distinguishes referrer and UTM without treating a form answer as proof', async () => {
   const { automaticAcquisitionParams } = await load('src/shared/lib/yandex-metrika/acquisition.ts')
   const visit = (referrerHost, utmSource = '') => ({

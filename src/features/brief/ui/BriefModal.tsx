@@ -149,9 +149,18 @@ function BriefModalContent() {
     }
 
     if (isPriceList) {
-      reachGoal(PRICE_LIST_FORM_SUCCESS_GOAL)
+      if (result.accepted) {
+        reachGoal(PRICE_LIST_FORM_SUCCESS_GOAL, {
+          ...(result.leadId ? { lead_id: result.leadId } : {}),
+          ...(result.priceDelivery ? { price_delivery: result.priceDelivery } : {}),
+        })
+      }
       closeLeadModal()
-      navigate(PRICE_LIST_THANKS_PATH)
+      navigate(PRICE_LIST_THANKS_PATH, {
+        state: {
+          priceDelivery: result.accepted ? result.priceDelivery ?? 'sent' : undefined,
+        },
+      })
       return
     }
 

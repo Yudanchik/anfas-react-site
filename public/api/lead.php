@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/lead-attribution.php';
+require_once __DIR__ . '/lead-delivery.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -42,7 +43,7 @@ if (!is_array($data)) {
 
 // Honeypot: real users leave this empty
 if (!empty($data['company'])) {
-  echo json_encode(['ok' => true], JSON_UNESCAPED_UNICODE);
+  echo json_encode(['ok' => true, 'accepted' => false], JSON_UNESCAPED_UNICODE);
   exit;
 }
 
@@ -116,12 +117,14 @@ $when = (new DateTimeImmutable('now', new DateTimeZone('Europe/Moscow')))->forma
 $page = anfasLeadPage($data['page'] ?? '');
 $attributionLines = anfasLeadAttributionLines($data);
 $calculatorLines = formatCalculatorLines($data['calculator'] ?? null);
+$leadId = bin2hex(random_bytes(12));
 
 $subject = $isPriceList
   ? 'Заявка на прайс-лист с сайта Анфас'
   : 'Заявка с сайта Анфас — ' . $serviceLabel;
 $bodyText = implode("\n", array_filter([
   'Новая заявка с сайта anfas',
+  'Номер заявки: ' . $leadId,
   '',
   $isPriceList ? 'Тип заявки: запрос полного прайс-листа' : null,
   'Имя: ' . $name,
@@ -161,42 +164,37 @@ if ($isPriceList) {
 $smtp = is_array($config['smtp'] ?? null) ? $config['smtp'] : [];
 $smtpEnabled = !empty($smtp['enabled']);
 
-try {
+$notifyOffice = static function () use ($smtpEnabled, $smtp, $to, $from, $fromName, $subject, $bodyText, $name, $phone): void {
   if ($smtpEnabled) {
     sendViaSmtp($smtp, $to, $from, $fromName, $subject, $bodyText, $name, $phone);
   } else {
     sendViaMail($to, $from, $fromName, $subject, $bodyText);
   }
-} catch (Throwable $e) {
-  http_response_code(502);
-  echo json_encode(['ok' => false, 'error' => 'Failed to send email'], JSON_UNESCAPED_UNICODE);
-  exit;
-}
+};
 
-// Офис уже уведомлён о лиде. Дальше — отдельное письмо клиенту со ссылкой;
-// его сбой не должен «отменять» уже доставленное уведомление офису.
+// anfasDeliverLead сначала передаёт уведомление офису, затем письмо клиенту.
+// Сбой второго письма не отменяет приём первого почтовым транспортом.
+$deliverPrice = null;
 if ($isPriceList && $priceDownload !== null) {
-  $clientSubject = 'Ваш прайс-лист компании Анфас';
-  $clientText = buildPriceListClientEmailText($name, $priceDownload['url'], $priceDownload['exp']);
-  $clientHtml = buildPriceListClientEmailHtml($name, $priceDownload['url'], $priceDownload['exp']);
-
-  try {
+  $deliverPrice = static function () use ($smtpEnabled, $smtp, $email, $from, $fromName, $name, $priceDownload): void {
+    $clientSubject = 'Ваш прайс-лист компании Анфас';
+    $clientText = buildPriceListClientEmailText($name, $priceDownload['url'], $priceDownload['exp']);
+    $clientHtml = buildPriceListClientEmailHtml($name, $priceDownload['url'], $priceDownload['exp']);
     if ($smtpEnabled) {
       sendViaSmtp($smtp, $email, $from, $fromName, $clientSubject, $clientText, '', '', $clientHtml);
     } else {
       sendViaMail($email, $from, $fromName, $clientSubject, $clientText, $clientHtml);
     }
-  } catch (Throwable $e) {
-    http_response_code(502);
-    echo json_encode([
-      'ok' => false,
-      'error' => 'Заявку получили, но не удалось отправить письмо со ссылкой. Мы свяжемся с вами.',
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-  }
+  };
 }
 
-echo json_encode(['ok' => true], JSON_UNESCAPED_UNICODE);
+$delivery = anfasDeliverLead($leadId, $notifyOffice, $deliverPrice);
+if (!$delivery['ok']) {
+  http_response_code(502);
+} elseif ($delivery['priceDelivery'] === 'failed') {
+  error_log('ANFAS price delivery failed; lead_id=' . $leadId);
+}
+echo json_encode($delivery, JSON_UNESCAPED_UNICODE);
 exit;
 
 /**

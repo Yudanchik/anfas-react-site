@@ -20,7 +20,12 @@ export type SubmitLeadPayload = BriefFormValues & {
 }
 
 export type SubmitLeadResult =
-  | { ok: true }
+  | {
+      ok: true
+      accepted: boolean
+      leadId?: string
+      priceDelivery?: 'sent' | 'failed' | 'not_requested'
+    }
   | { ok: false; error: string; status?: number }
 
 const DEFAULT_ENDPOINT = '/api/lead.php'
@@ -64,7 +69,13 @@ export async function submitLead(payload: SubmitLeadPayload): Promise<SubmitLead
       }),
     })
 
-    const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null
+    const data = (await response.json().catch(() => null)) as {
+      ok?: boolean
+      error?: string
+      accepted?: boolean
+      leadId?: unknown
+      priceDelivery?: unknown
+    } | null
 
     if (!response.ok || !data?.ok) {
       return {
@@ -74,13 +85,28 @@ export async function submitLead(payload: SubmitLeadPayload): Promise<SubmitLead
       }
     }
 
-    reachGoal('lead_form_success', {
-      ...automaticAcquisitionParams(captureLeadAttribution()),
-      service: payload.service,
-      form_source: payload.source ?? 'site',
-      source_self_reported: payload.sourceSelfReported ?? '',
-    })
-    return { ok: true }
+    // Older successful responses have no accepted field. Explicit spam drops do.
+    const accepted = data.accepted !== false
+    const leadId =
+      accepted && typeof data.leadId === 'string' && /^[a-f0-9]{24}$/.test(data.leadId)
+        ? data.leadId
+        : undefined
+    const priceDelivery =
+      data.priceDelivery === 'sent' || data.priceDelivery === 'failed' || data.priceDelivery === 'not_requested'
+        ? data.priceDelivery
+        : undefined
+
+    if (accepted) {
+      reachGoal('lead_form_success', {
+        ...automaticAcquisitionParams(captureLeadAttribution()),
+        service: payload.service,
+        form_source: payload.source ?? 'site',
+        source_self_reported: payload.sourceSelfReported ?? '',
+        ...(leadId ? { lead_id: leadId } : {}),
+        ...(priceDelivery ? { price_delivery: priceDelivery } : {}),
+      })
+    }
+    return { ok: true, accepted, leadId, priceDelivery }
   } catch {
     return {
       ok: false,

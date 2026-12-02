@@ -75,4 +75,6 @@ jobs:
           node --test test/canonical-urls.test.mjs
           php -l public/api/lead.php
           php -l public/api/lead-attribution.php
+          php -l public/api/lead-delivery.php
           php test/lead-attribution.test.php
+          php test/lead-delivery.test.php
