@@ -46,17 +46,17 @@ const nextSteps = [
 
 const secondaryLinks = [
   {
-    to: '/services',
+    to: '/services/',
     label: 'Услуги',
     text: 'Индивидуальный и пакетный формат ремонта — команда и понятный график от старта до сдачи.',
   },
   {
-    to: '/prices',
+    to: '/prices/',
     label: 'Прайс-лист',
     text: 'Все категории работ с ориентировочными ценами «от» и превью популярных позиций.',
   },
   {
-    to: '/blog',
+    to: '/blog/',
     label: 'Журнал',
     text: 'Практические статьи об этапах ремонта, инженерии и комплектации без лишней воды.',
   },
@@ -133,7 +133,7 @@ export default function PriceThanksRoute() {
 
             <div className={styles.projectsGrid}>
               {projects.map((project) => (
-                <Link className={styles.projectCard} key={project.slug} to={`/projects/${project.slug}`}>
+                <Link className={styles.projectCard} key={project.slug} to={`/projects/${project.slug}/`}>
                   <div className={styles.projectCardImage}>
                     <img src={assetUrl(project.image)} alt={project.title} />
                   </div>

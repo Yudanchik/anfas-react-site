@@ -101,7 +101,7 @@ export function ArticleAside({ sections, serviceHref, serviceLabel }: ArticleAsi
             'Посмотрите, как инженерия и комплектация выглядят в готовых квартирах.',
           )}
         </p>
-        <Link to="/projects">
+        <Link to="/projects/">
           Смотреть проекты
           <ArrowIcon size={14} />
         </Link>

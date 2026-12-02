@@ -570,5 +570,5 @@ export const services: readonly Service[] = [
 ] as const
 
 export function getServiceHref(slug: string) {
-  return `/services/${slug}`
+  return `/services/${slug}/`
 }

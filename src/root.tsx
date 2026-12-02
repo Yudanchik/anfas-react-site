@@ -5,7 +5,7 @@ import { AppProviders } from '@/app/providers/AppProviders'
 import { LeadModalProvider, useLeadModal } from '@/features/brief/model/LeadModalContext'
 import { YANDEX_METRIKA_ID } from '@/shared/config/analytics'
 import { company } from '@/shared/config/company'
-import { absoluteUrl } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl } from '@/shared/config/seo'
 import { reportAcquisition } from '@/shared/lib/yandex-metrika/acquisition'
 import { useRouteScrollRestoration } from '@/shared/hooks/useRouteScrollRestoration'
 import { useScrollEffects } from '@/shared/hooks/useScrollEffects'
@@ -23,8 +23,8 @@ const LazyBriefModal = lazy(() =>
   })),
 )
 
-const organizationId = absoluteUrl('/#organization')
-const websiteId = absoluteUrl('/#website')
+const organizationId = pageUrl('/#organization')
+const websiteId = pageUrl('/#website')
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -34,7 +34,7 @@ const websiteSchema = {
       '@id': organizationId,
       name: company.legalOwner,
       alternateName: company.name,
-      url: absoluteUrl('/'),
+      url: pageUrl('/'),
       logo: {
         '@type': 'ImageObject',
         url: absoluteUrl('/images/anfas-logo-official.svg'),
@@ -52,7 +52,7 @@ const websiteSchema = {
     {
       '@type': 'WebSite',
       '@id': websiteId,
-      url: absoluteUrl('/'),
+      url: pageUrl('/'),
       name: company.name,
       inLanguage: 'ru-RU',
       publisher: { '@id': organizationId },

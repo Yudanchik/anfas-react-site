@@ -6,7 +6,7 @@ import {
   ARTICLE_CATEGORY_LABELS,
   getArticleHref,
 } from '@/entities/article/model/article.types'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, createSeoMeta } from '@/shared/config/seo'
 import { BlogHero, BlogList } from '@/widgets/blog'
 
 import styles from './BlogRoute.module.scss'
@@ -51,17 +51,17 @@ export default function BlogRoute() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': absoluteUrl('/blog#webpage'),
+        '@id': pageUrl('/blog#webpage'),
         name: 'Журнал о ремонте квартир',
-        url: absoluteUrl('/blog'),
-        isPartOf: { '@id': absoluteUrl('/#website') },
+        url: pageUrl('/blog'),
+        isPartOf: { '@id': pageUrl('/#website') },
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: visibleArticles.map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: article.title,
-            url: absoluteUrl(getArticleHref(article.slug)),
+            url: pageUrl(getArticleHref(article.slug)),
           })),
         },
       },
@@ -72,13 +72,13 @@ export default function BlogRoute() {
             '@type': 'ListItem',
             position: 1,
             name: 'Главная',
-            item: absoluteUrl('/'),
+            item: pageUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Журнал',
-            item: absoluteUrl('/blog'),
+            item: pageUrl('/blog'),
           },
         ],
       },

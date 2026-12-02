@@ -47,7 +47,7 @@ export function CookieBanner() {
     <section className={styles.cookieBanner} aria-label="Уведомление о cookies и аналитике">
       <p className={styles.cookieBanner__text}>
         Сайт использует{' '}
-        <Link className={styles.cookieBanner__link} to="/cookies">
+        <Link className={styles.cookieBanner__link} to="/cookies/">
           cookies
         </Link>
         , это <br />

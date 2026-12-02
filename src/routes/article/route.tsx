@@ -4,7 +4,7 @@ import { articleRepository } from '@/entities/article/api'
 import { getSuggestedArticles } from '@/entities/article/lib/article-helpers'
 import { getArticleHref } from '@/entities/article/model/article.types'
 import { getServiceHref } from '@/entities/service/model/services.data'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl, createSeoMeta } from '@/shared/config/seo'
 import { tieRussianShortWords } from '@/shared/lib/tie-russian-short-words'
 import { NotFoundState } from '@/shared/ui/not-found-state'
 import { OpenLeadForm } from '@/shared/ui/open-lead-form'
@@ -66,7 +66,7 @@ export default function ArticleRoute() {
   const serviceHref = getServiceHref(article.relatedService)
   const serviceLabel =
     article.relatedService === 'package' ? 'Пакетный ремонт' : 'Ремонт по дизайн-проекту'
-  const articleUrl = absoluteUrl(getArticleHref(article.slug))
+  const articleUrl = pageUrl(getArticleHref(article.slug))
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -79,8 +79,8 @@ export default function ArticleRoute() {
         datePublished: article.publishedAt,
         inLanguage: 'ru-RU',
         mainEntityOfPage: articleUrl,
-        author: { '@id': absoluteUrl('/#organization') },
-        publisher: { '@id': absoluteUrl('/#organization') },
+        author: { '@id': pageUrl('/#organization') },
+        publisher: { '@id': pageUrl('/#organization') },
         articleSection: article.category,
       },
       {
@@ -90,13 +90,13 @@ export default function ArticleRoute() {
             '@type': 'ListItem',
             position: 1,
             name: 'Главная',
-            item: absoluteUrl('/'),
+            item: pageUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Журнал',
-            item: absoluteUrl('/blog'),
+            item: pageUrl('/blog'),
           },
           {
             '@type': 'ListItem',

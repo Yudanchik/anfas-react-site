@@ -8,7 +8,8 @@ import styles from './SiteHeader.module.scss'
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname: currentPath } = useLocation()
+  const pathname = currentPath.replace(/\/$/, '') || '/'
   const isHeroPage =
     pathname === '/' ||
     pathname === '/services' ||

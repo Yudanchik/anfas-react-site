@@ -3,7 +3,7 @@ import { Link, useLoaderData } from 'react-router'
 import { priceRepository } from '@/entities/price/api'
 import { getPriceCategoryHref, getPriceHubHref } from '@/entities/price/lib/price-helpers'
 import type { PriceFaqItem } from '@/entities/price/model/price.types'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, createSeoMeta } from '@/shared/config/seo'
 import { ArrowIcon } from '@/shared/ui/icons/ArrowIcon'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
 import { SectionHeader } from '@/widgets/home/ui'
@@ -58,17 +58,17 @@ const hubFaq: readonly PriceFaqItem[] = [
 
 const secondaryLinks = [
   {
-    to: '/services',
+    to: '/services/',
     label: 'Услуги',
     text: 'Индивидуальный и пакетный формат ремонта — команда и понятный график от старта до сдачи.',
   },
   {
-    to: '/projects',
+    to: '/projects/',
     label: 'Проекты',
     text: 'Реализованные квартиры и интерьеры: площадь, срок, бюджет и фотографии готового результата.',
   },
   {
-    to: '/blog',
+    to: '/blog/',
     label: 'Журнал',
     text: 'Практические статьи об этапах ремонта, инженерии и комплектации без лишней воды.',
   },
@@ -81,13 +81,13 @@ export default function PricesRoute() {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     name: 'Прайс-лист Анфас — категории работ',
-    url: absoluteUrl(getPriceHubHref()),
+    url: pageUrl(getPriceHubHref()),
     itemListElement: categories.map((category) => ({
       '@type': 'Offer',
       name: category.title,
       price: category.priceFrom,
       priceCurrency: 'RUB',
-      url: absoluteUrl(getPriceCategoryHref(category.slug)),
+      url: pageUrl(getPriceCategoryHref(category.slug)),
     })),
   }
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-import { absoluteUrl } from '@/shared/config/seo'
+import { pageUrl } from '@/shared/config/seo'
 import { tieRussianShortWords } from '@/shared/lib/tie-russian-short-words'
 import {
   IconCopyLink,
@@ -19,7 +19,7 @@ type ArticleShareProps = {
 
 export function ArticleShare({ title, path }: ArticleShareProps) {
   const [copied, setCopied] = useState(false)
-  const shareUrl = useMemo(() => absoluteUrl(path), [path])
+  const shareUrl = useMemo(() => pageUrl(path), [path])
 
   useEffect(() => {
     if (!copied) {

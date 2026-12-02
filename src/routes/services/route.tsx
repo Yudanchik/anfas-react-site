@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
 import { services, getServiceHref } from '@/entities/service/model/services.data'
 import { innerHeroImages } from '@/shared/config/hero-media'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, createSeoMeta } from '@/shared/config/seo'
 import { ArrowIcon } from '@/shared/ui/icons/ArrowIcon'
 import { OpenLeadForm } from '@/shared/ui/open-lead-form'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
@@ -28,17 +28,17 @@ export default function ServicesRoute() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': absoluteUrl('/services#webpage'),
+        '@id': pageUrl('/services#webpage'),
         name: 'Услуги по ремонту и дизайну квартир',
-        url: absoluteUrl('/services'),
-        isPartOf: { '@id': absoluteUrl('/#website') },
+        url: pageUrl('/services'),
+        isPartOf: { '@id': pageUrl('/#website') },
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: services.map((service, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: service.title,
-            url: absoluteUrl(getServiceHref(service.slug)),
+            url: pageUrl(getServiceHref(service.slug)),
           })),
         },
       },
@@ -49,13 +49,13 @@ export default function ServicesRoute() {
             '@type': 'ListItem',
             position: 1,
             name: 'Главная',
-            item: absoluteUrl('/'),
+            item: pageUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Услуги',
-            item: absoluteUrl('/services'),
+            item: pageUrl('/services'),
           },
         ],
       },

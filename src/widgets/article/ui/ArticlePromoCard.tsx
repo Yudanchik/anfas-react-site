@@ -56,7 +56,7 @@ export function ArticleProjectsPromo() {
       eyebrow="Примеры работ"
       title="Реализованные проекты"
       text="Посмотрите, как инженерия и комплектация выглядят в готовых квартирах."
-      href="/projects"
+      href="/projects/"
       actionLabel="Смотреть проекты"
     />
   )

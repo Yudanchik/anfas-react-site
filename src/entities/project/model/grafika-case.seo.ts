@@ -1,4 +1,4 @@
-import { absoluteUrl } from '@/shared/config/seo'
+import { pageUrl } from '@/shared/config/seo'
 import { canPreviewProjectContent } from '@/shared/config/project-content-preview'
 import {
   grafikaCover,
@@ -17,12 +17,12 @@ export const grafikaShareImage =
 const mediaUrl = (path: string) =>
   new URL(
     `/${path}`,
-    canPreviewProjectContent() ? 'https://dev.anfas-remont.ru' : absoluteUrl('/'),
+    canPreviewProjectContent() ? 'https://dev.anfas-remont.ru' : pageUrl('/'),
   ).toString()
 export const grafikaShareImageUrl = mediaUrl(grafikaShareImage)
 export const grafikaShareImageAlt = 'Изголовье кровати с подсветкой и картинами в ЖК «Графика»'
 
-const url = absoluteUrl(grafikaCasePath)
+const url = pageUrl(grafikaCasePath)
 export const grafikaStructuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,7 +34,7 @@ export const grafikaStructuredData = {
       url,
       mainEntityOfPage: url,
       image: mediaUrl(grafikaCover),
-      creator: { '@id': absoluteUrl('/#organization') },
+      creator: { '@id': pageUrl('/#organization') },
       creditText: 'Ремонт по дизайн-проекту.',
       dateCreated: '2024',
       locationCreated: {
@@ -52,8 +52,8 @@ export const grafikaStructuredData = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Главная', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Проекты', item: absoluteUrl('/projects/') },
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: pageUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Проекты', item: pageUrl('/projects/') },
         { '@type': 'ListItem', position: 3, name: 'ЖК «Графика»', item: url },
       ],
     },

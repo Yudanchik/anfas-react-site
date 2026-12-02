@@ -3,11 +3,11 @@ import type { PriceCategory } from '../model/price.types'
 const moneyFormatter = new Intl.NumberFormat('ru-RU')
 
 export function getPriceHubHref() {
-  return '/prices'
+  return '/prices/'
 }
 
 export function getPriceCategoryHref(slug: string) {
-  return `/prices/${slug}`
+  return `/prices/${slug}/`
 }
 
 /** Форматирует число в рублёвую сумму без символа валюты, например "1 200". */

@@ -238,7 +238,7 @@ export function OpenLeadForm({
             </span>
             <p className={styles.openLeadForm__privacyText}>
               Нажимая кнопку, вы соглашаетесь с{' '}
-              <Link className={styles.openLeadForm__privacyLink} to="/privacy">
+              <Link className={styles.openLeadForm__privacyLink} to="/privacy/">
                 политикой конфиденциальности
               </Link>{' '}
               и на обработку персональных данных.

@@ -22,6 +22,15 @@ export function absoluteUrl(path = '/') {
   return new URL(normalizedPath, siteUrl).toString()
 }
 
+/** Public page URLs follow the directory URLs served by the static hosting. */
+export function pageUrl(path = '/') {
+  const url = new URL(absoluteUrl(path))
+  if (url.origin === siteUrl && !url.pathname.endsWith('/')) {
+    url.pathname += '/'
+  }
+  return url.toString()
+}
+
 export function createSeoMeta({
   title,
   description,
@@ -35,7 +44,7 @@ export function createSeoMeta({
   robots = 'index, follow',
   type = 'website',
 }: SeoMetaOptions) {
-  const canonical = absoluteUrl(path)
+  const canonical = pageUrl(path)
   const imageUrl = absoluteUrl(image)
   const meta = [
     { title },

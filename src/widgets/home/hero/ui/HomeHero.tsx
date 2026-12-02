@@ -87,7 +87,7 @@ export function HomeHero() {
                     Обсудить проект
                   </ModalTriggerButton>
 
-                  <Link className={styles.hero__secondaryCta} to="/projects">
+                  <Link className={styles.hero__secondaryCta} to="/projects/">
                     Смотреть проекты
                   </Link>
                 </div>
