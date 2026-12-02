@@ -34,7 +34,7 @@ export function HomeProjects({
           <Link
             className={`${styles.projects__card} ${project.size === 'wide' ? styles.projects__card_wide : styles.projects__card_standard}`}
             key={project.slug}
-            to={`/projects/${project.slug}`}
+            to={`/projects/${project.slug}/`}
             data-reveal
           >
             <div className={styles.projects__imageWrap}>
@@ -68,7 +68,7 @@ export function HomeProjects({
         ))}
       </div>
 
-      <Link className={styles.projects__textLink} to="/projects" data-reveal>
+      <Link className={styles.projects__textLink} to="/projects/" data-reveal>
         <span>Посмотреть все проекты</span>
         <ArrowIcon size={16} />
       </Link>

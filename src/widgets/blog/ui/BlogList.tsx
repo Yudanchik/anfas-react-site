@@ -58,7 +58,7 @@ export function BlogList({ articles, activeCategory = null }: BlogListProps) {
         <div className={styles.filters} aria-label="Темы журнала">
           <Link
             className={`${styles.filter} ${activeCategory == null ? styles.filterActive : ''}`}
-            to="/blog"
+            to="/blog/"
           >
             Все темы
           </Link>
@@ -66,7 +66,7 @@ export function BlogList({ articles, activeCategory = null }: BlogListProps) {
             <Link
               key={slug}
               className={`${styles.filter} ${activeCategory === slug ? styles.filterActive : ''}`}
-              to={`/blog?tema=${slug}`}
+              to={`/blog/?tema=${slug}`}
             >
               {tieRussianShortWords(label)}
             </Link>

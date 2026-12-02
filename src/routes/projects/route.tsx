@@ -123,7 +123,7 @@ export default function ProjectsRoute() {
               <Link
                 className={styles.projectsCard}
                 key={project.slug}
-                to={`/projects/${project.slug}`}
+                to={`/projects/${project.slug}/`}
               >
                 <div className={styles.projectsCardImage}>
                   <img src={assetUrl(project.image)} alt={project.title} />

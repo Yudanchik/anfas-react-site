@@ -4,7 +4,7 @@ import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
 import { serviceRepository } from '@/entities/service/api'
 import { getServiceHref } from '@/entities/service/model/services.data'
 import { formatDesignPrice } from '@/entities/service/model/design-prices'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl, createSeoMeta } from '@/shared/config/seo'
 import { NotFoundState } from '@/shared/ui/not-found-state'
 import { OpenLeadForm } from '@/shared/ui/open-lead-form'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
@@ -49,7 +49,7 @@ export function ErrorBoundary() {
 
 export default function ServiceRoute() {
   const { service } = useLoaderData<typeof loader>()
-  const serviceUrl = absoluteUrl(getServiceHref(service.slug))
+  const serviceUrl = pageUrl(getServiceHref(service.slug))
   const priceFrom = service.id === 'package' ? 49000 : 55000
   const structuredData = {
     '@context': 'https://schema.org',
@@ -65,7 +65,7 @@ export default function ServiceRoute() {
           '@type': 'City',
           name: 'Санкт-Петербург',
         },
-        provider: { '@id': absoluteUrl('/#organization') },
+        provider: { '@id': pageUrl('/#organization') },
         offers: service.id === 'design' ? service.prices.map((rate) => ({
           '@type': 'Offer',
           name: rate.title,
@@ -99,13 +99,13 @@ export default function ServiceRoute() {
             '@type': 'ListItem',
             position: 1,
             name: 'Главная',
-            item: absoluteUrl('/'),
+            item: pageUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Услуги',
-            item: absoluteUrl('/services'),
+            item: pageUrl('/services'),
           },
           {
             '@type': 'ListItem',

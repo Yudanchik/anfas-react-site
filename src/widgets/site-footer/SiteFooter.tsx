@@ -11,17 +11,17 @@ import styles from './SiteFooter.module.scss'
 
 const footerPages = [
   { label: 'Главная', to: '/' },
-  { label: 'Услуги', to: '/services' },
-  { label: 'Прайс-лист', to: '/prices' },
-  { label: 'Проекты', to: '/projects' },
-  { label: 'Журнал', to: '/blog' },
-  { label: 'О нас', to: '/about' },
-  { label: 'Контакты', to: '/contacts' },
+  { label: 'Услуги', to: '/services/' },
+  { label: 'Прайс-лист', to: '/prices/' },
+  { label: 'Проекты', to: '/projects/' },
+  { label: 'Журнал', to: '/blog/' },
+  { label: 'О нас', to: '/about/' },
+  { label: 'Контакты', to: '/contacts/' },
 ] as const
 
 const footerLegalLinks = [
-  { label: 'Политика обработки персональных данных', to: '/privacy' },
-  { label: 'Политика использования cookie', to: '/cookies' },
+  { label: 'Политика обработки персональных данных', to: '/privacy/' },
+  { label: 'Политика использования cookie', to: '/cookies/' },
 ] as const
 
 const footerSocials = [

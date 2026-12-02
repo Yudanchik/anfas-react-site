@@ -1,4 +1,4 @@
-import { absoluteUrl } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl } from '@/shared/config/seo'
 import {
   murinskiyStages,
   resultPhotos,
@@ -16,7 +16,7 @@ export const murinskiyCaseShareImage =
 export const murinskiyCaseShareImageAlt =
   'Готовая гостиная на 2-м Муринском: встроенные шкафы со стеклянными фасадами и перегородка'
 
-const projectUrl = absoluteUrl(murinskiyCasePath)
+const projectUrl = pageUrl(murinskiyCasePath)
 const photos = [
   ...planPhotos.slice(0, 2),
   ...murinskiyStages.flatMap((stage) => stage.photos),
@@ -34,7 +34,7 @@ export const murinskiyCaseStructuredData = {
       url: projectUrl,
       image: absoluteUrl(`/${murinskiyCaseImage}`),
       mainEntityOfPage: projectUrl,
-      creator: { '@id': absoluteUrl('/#organization') },
+      creator: { '@id': pageUrl('/#organization') },
       locationCreated: { '@type': 'Place', name: '2-й Муринский, 37, Санкт-Петербург' },
       associatedMedia: photos.map((photo) => ({
         '@type': 'ImageObject',
@@ -45,8 +45,8 @@ export const murinskiyCaseStructuredData = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Главная', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Проекты', item: absoluteUrl('/projects/') },
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: pageUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Проекты', item: pageUrl('/projects/') },
         { '@type': 'ListItem', position: 3, name: '2-й Муринский, 37', item: projectUrl },
       ],
     },

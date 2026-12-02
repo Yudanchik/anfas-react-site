@@ -48,9 +48,9 @@ export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategorySlug, string> = {
 }
 
 export function getArticleHref(slug: string) {
-  return `/blog/${slug}`
+  return `/blog/${slug}/`
 }
 
 export function getArticleCategoryHref(categorySlug: ArticleCategorySlug) {
-  return `/blog?tema=${categorySlug}`
+  return `/blog/?tema=${categorySlug}`
 }

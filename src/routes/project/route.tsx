@@ -32,7 +32,7 @@ import {
   murinskiyCaseShareImage,
   murinskiyCaseShareImageAlt,
 } from '@/entities/project/model/murinskiy-case.seo'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl, createSeoMeta } from '@/shared/config/seo'
 import { assetUrl } from '@/shared/lib/asset-url'
 import {
   tieRussianShortWords,
@@ -140,7 +140,7 @@ export function ErrorBoundary() {
 
 export default function ProjectRoute() {
   const { project } = useLoaderData<typeof loader>()
-  const projectUrl = absoluteUrl(`/projects/${project.slug}`)
+  const projectUrl = pageUrl(`/projects/${project.slug}/`)
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -151,7 +151,7 @@ export default function ProjectRoute() {
         description: project.description,
         image: absoluteUrl(`/${project.image}`),
         url: projectUrl,
-        creator: { '@id': absoluteUrl('/#organization') },
+        creator: { '@id': pageUrl('/#organization') },
         locationCreated: {
           '@type': 'Place',
           name: project.location,
@@ -164,13 +164,13 @@ export default function ProjectRoute() {
             '@type': 'ListItem',
             position: 1,
             name: 'Главная',
-            item: absoluteUrl('/'),
+            item: pageUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Проекты',
-            item: absoluteUrl('/projects'),
+            item: pageUrl('/projects'),
           },
           {
             '@type': 'ListItem',

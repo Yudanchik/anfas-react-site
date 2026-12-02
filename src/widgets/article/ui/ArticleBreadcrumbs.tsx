@@ -14,7 +14,7 @@ type ArticleBreadcrumbsProps = {
 export function ArticleBreadcrumbs({ article }: ArticleBreadcrumbsProps) {
   return (
     <nav className={styles.breadcrumbs} aria-label="Хлебные крошки">
-      <Link to="/blog">Журнал</Link>
+      <Link to="/blog/">Журнал</Link>
       <ArrowIcon className={styles.sep} size={12} />
       <Link to={getArticleCategoryHref(article.categorySlug)}>
         {tieRussianShortWords(article.category)}

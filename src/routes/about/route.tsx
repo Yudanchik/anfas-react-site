@@ -62,7 +62,7 @@ export default function AboutRoute() {
               >
                 Обсудить проект
               </ModalTriggerButton>
-              <Link className={styles.heroSecondaryAction} to="/projects">
+              <Link className={styles.heroSecondaryAction} to="/projects/">
                 Смотреть проекты
               </Link>
             </div>

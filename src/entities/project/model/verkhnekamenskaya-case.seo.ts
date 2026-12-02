@@ -1,4 +1,4 @@
-import { absoluteUrl } from '@/shared/config/seo'
+import { pageUrl } from '@/shared/config/seo'
 import { canPreviewProjectContent } from '@/shared/config/project-content-preview'
 import type { Project } from './project.types'
 import { verkhnekamenskayaMedia, verkhnekamenskayaShareImage } from './verkhnekamenskaya-case.data'
@@ -10,7 +10,7 @@ export const verkhnekamenskayaCaseDescription =
 const mediaUrl = (path: string) =>
   new URL(
     `/${path}`,
-    canPreviewProjectContent() ? 'https://dev.anfas-remont.ru' : absoluteUrl('/'),
+    canPreviewProjectContent() ? 'https://dev.anfas-remont.ru' : pageUrl('/'),
   ).toString()
 export const verkhnekamenskayaShareImageUrl = mediaUrl(verkhnekamenskayaShareImage)
 export const verkhnekamenskayaShareImageAlt =
@@ -20,12 +20,12 @@ export const getVerkhnekamenskayaStructuredData = (project: Project) => ({
   '@graph': [
     {
       '@type': 'CreativeWork',
-      '@id': `${absoluteUrl(verkhnekamenskayaCasePath)}#project`,
+      '@id': `${pageUrl(verkhnekamenskayaCasePath)}#project`,
       name: project.title,
       description: verkhnekamenskayaCaseDescription,
-      url: absoluteUrl(verkhnekamenskayaCasePath),
+      url: pageUrl(verkhnekamenskayaCasePath),
       image: mediaUrl(project.image),
-      creator: { '@id': absoluteUrl('/#organization') },
+      creator: { '@id': pageUrl('/#organization') },
       locationCreated: { '@type': 'Place', name: 'Санкт-Петербург, ул. Верхнекаменская, 11' },
       associatedMedia: verkhnekamenskayaMedia.map((photo) => ({
         '@type': 'ImageObject',
@@ -36,13 +36,13 @@ export const getVerkhnekamenskayaStructuredData = (project: Project) => ({
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Главная', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Проекты', item: absoluteUrl('/projects/') },
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: pageUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Проекты', item: pageUrl('/projects/') },
         {
           '@type': 'ListItem',
           position: 3,
           name: project.title,
-          item: absoluteUrl(verkhnekamenskayaCasePath),
+          item: pageUrl(verkhnekamenskayaCasePath),
         },
       ],
     },

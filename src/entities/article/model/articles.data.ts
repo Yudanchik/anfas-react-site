@@ -96,7 +96,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна электрика в связке с ремонтом под ключ?',
       text: 'Соберём схему групп под вашу планировку, согласуем точки розеток и света до черновых работ и доведём щит до понятной маркировки.',
-      href: '/services/individual',
+      href: '/services/individual/',
     },
     relatedSlugs: [
       'ventilyaciya-i-vytyazhka-v-kvartire-pri-remonte',
@@ -206,7 +206,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужно выровнять полы в рамках ремонта?',
       text: 'Оценим перепады, предложим схему стяжка/ровнитель и встроим этап в общий график работ по квартире.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'laminat-kvartsvinil-ili-parket',
@@ -309,7 +309,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна комплектация сантехники без сюрпризов?',
       text: 'Поможем выбрать модели под ваш бюджет и план точек, согласуем выводы до чистовой и встроим поставку в график ремонта.',
-      href: '/services/individual',
+      href: '/services/individual/',
     },
     relatedSlugs: [
       'laminat-kvartsvinil-ili-parket',
@@ -411,7 +411,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна вентиляция в связке с ремонтом под ключ?',
       text: 'Соберём схему притока и вытяжки под вашу планировку, согласуем кухню и санузлы до черновых и встроим этап в общий график работ.',
-      href: '/services/individual',
+      href: '/services/individual/',
     },
     relatedSlugs: [
       'elektrika-v-kvartire-pri-remonte',
@@ -516,7 +516,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужно выровнять стены в рамках ремонта?',
       text: 'Оценим перепады, предложим схему по маякам или тонкое выравнивание и встроим этап в общий график работ по квартире.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'zachem-zalivat-poly-rovnitelem',
@@ -620,7 +620,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужно выбрать и уложить пол в рамках ремонта?',
       text: 'Подберём покрытие под сценарий квартиры и бюджет, свяжем с подготовкой основания и встроим поставку с укладкой в график работ.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'zachem-zalivat-poly-rovnitelem',
@@ -735,7 +735,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна мокрая зона без сюрпризов после плитки?',
       text: 'Заложим гидроизоляцию в понятный график ремонта под ключ: основание, контур, контроль стыков и только потом чистовая отделка санузла.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'kak-vybrat-santehniku-dlya-remonta',
@@ -849,7 +849,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна шумоизоляция под вашу планировку и дом?',
       text: 'Разберём источник шума, подберём решения по стенам, полу и потолку и встроим их в индивидуальный проект ремонта без сюрпризов на чистовой.',
-      href: '/services/individual',
+      href: '/services/individual/',
     },
     relatedSlugs: [
       'shtukaturka-sten-pri-remonte',
@@ -971,7 +971,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужен ремонт под ключ с понятным порядком этапов?',
       text: 'Соберём график работ под вашу квартиру: от демонтажа и инженерии до чистовой и сдачи — без хаотичных переделок на финише.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'shtukaturka-sten-pri-remonte',
@@ -1094,7 +1094,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужны ванная и кухня с плиткой без переделок?',
       text: 'Встроим подготовку, гидроизоляцию и укладку в общий график ремонта под ключ — с контролем стыков и понятной сдачей мокрых зон.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'gidroizolyaciya-vannoj-i-sanuzla-pri-remonte',
@@ -1217,7 +1217,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Планируете ремонт в новостройке под ключ?',
       text: 'Соберём понятный старт: приёмка, инженерия, мокрые зоны и график до сдачи — без хаотичных переделок на чистовой.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'etapy-remonta-kvartiry-poryadok-rabot',
@@ -1339,7 +1339,7 @@ export const articles: Article[] = [
     cta: {
       title: 'Нужна смета без сюрпризов на середине ремонта?',
       text: 'Соберём понятный состав работ и материалов под вашу квартиру и зафиксируем границы бюджета до старта — в логике ремонта под ключ.',
-      href: '/services/package',
+      href: '/services/package/',
     },
     relatedSlugs: [
       'etapy-remonta-kvartiry-poryadok-rabot',

@@ -1,7 +1,7 @@
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
 import { innerHeroImages } from '@/shared/config/hero-media'
 import { company } from '@/shared/config/company'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, absoluteUrl, createSeoMeta } from '@/shared/config/seo'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
 import { SplitTitle } from '@/shared/ui/split-title'
 import { YandexOfficeMap } from '@/shared/ui/yandex-office-map'
@@ -65,10 +65,10 @@ export default function ContactsRoute() {
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
-    '@id': absoluteUrl('/contacts#localbusiness'),
+    '@id': pageUrl('/contacts#localbusiness'),
     name: company.name,
     legalName: company.legalOwner,
-    url: absoluteUrl('/contacts'),
+    url: pageUrl('/contacts'),
     image: absoluteUrl('/images/og/anfas-remont-og.webp'),
     logo: absoluteUrl('/images/anfas-logo-official.svg'),
     telephone: company.phone,
@@ -91,7 +91,7 @@ export default function ContactsRoute() {
       opens: '10:00',
       closes: '19:00',
     },
-    parentOrganization: { '@id': absoluteUrl('/#organization') },
+    parentOrganization: { '@id': pageUrl('/#organization') },
     sameAs: [company.vkHref, company.telegramHref, company.youtubeHref, company.instagramHref],
   }
 

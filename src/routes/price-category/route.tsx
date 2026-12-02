@@ -5,7 +5,7 @@ import { priceRepository } from '@/entities/price/api'
 import { getPriceCategoryHref, getPriceHubHref, getRelatedPriceCategories } from '@/entities/price/lib/price-helpers'
 import { getServiceHref } from '@/entities/service/model/services.data'
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
-import { absoluteUrl, createSeoMeta } from '@/shared/config/seo'
+import { pageUrl, createSeoMeta } from '@/shared/config/seo'
 import { reachGoal } from '@/shared/lib/yandex-metrika/reach-goal'
 import { NotFoundState } from '@/shared/ui/not-found-state'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
@@ -70,13 +70,13 @@ export default function PriceCategoryRoute() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: absoluteUrl('/') },
-      { '@type': 'ListItem', position: 2, name: 'Прайс-лист', item: absoluteUrl(getPriceHubHref()) },
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: pageUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Прайс-лист', item: pageUrl(getPriceHubHref()) },
       {
         '@type': 'ListItem',
         position: 3,
         name: category.title,
-        item: absoluteUrl(getPriceCategoryHref(category.slug)),
+        item: pageUrl(getPriceCategoryHref(category.slug)),
       },
     ],
   }
@@ -92,7 +92,7 @@ export default function PriceCategoryRoute() {
         name: position.name,
         price: position.priceFrom,
         priceCurrency: 'RUB',
-        url: absoluteUrl(getPriceCategoryHref(category.slug)),
+        url: pageUrl(getPriceCategoryHref(category.slug)),
       },
     })),
   }
@@ -200,7 +200,7 @@ export default function PriceCategoryRoute() {
                 <strong>Прайс-лист</strong>
                 <span>Все категории цен</span>
               </Link>
-              <Link className={styles.relatedLink} to="/blog">
+              <Link className={styles.relatedLink} to="/blog/">
                 <strong>Журнал</strong>
                 <span>Статьи об этапах ремонта</span>
               </Link>

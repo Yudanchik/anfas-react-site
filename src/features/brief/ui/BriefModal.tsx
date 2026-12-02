@@ -15,7 +15,7 @@ import { SourceQuestion } from './SourceQuestion'
 
 const PRICE_LIST_FORM_SUBMIT_GOAL = 'prices_form_submit'
 const PRICE_LIST_FORM_SUCCESS_GOAL = 'prices_form_success'
-const PRICE_LIST_THANKS_PATH = '/prices/thanks'
+const PRICE_LIST_THANKS_PATH = '/prices/thanks/'
 
 const focusableSelector = [
   'a[href]',
@@ -324,7 +324,7 @@ function BriefModalContent() {
                 </button>
                 <small className={styles.briefModal__privacy}>
                   Нажимая кнопку, вы соглашаетесь с{' '}
-                  <Link className={styles.briefModal__privacyLink} to="/privacy">
+                  <Link className={styles.briefModal__privacyLink} to="/privacy/">
                     политикой обработки персональных данных
                   </Link>
                   .
