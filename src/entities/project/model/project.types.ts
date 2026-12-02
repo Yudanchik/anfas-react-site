@@ -27,5 +27,6 @@ export type Project = {
   size: ProjectSize
   gallery: readonly string[]
   details: readonly string[]
+  /** Publish only client feedback with a verified original and permission. */
   review?: ProjectReviewData
 }
