@@ -11,6 +11,7 @@ import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
 
 import { projectRepository } from '@/entities/project/api'
 import { ProjectReview } from '@/entities/project/ui/project-review'
+import { ProjectNextSteps } from '@/entities/project/ui/project-next-steps/ProjectNextSteps'
 import { MurinskiyCaseDraft } from '@/entities/project/ui/murinskiy-case-draft/MurinskiyCaseDraft'
 import { GrafikaCaseDraft } from '@/entities/project/ui/grafika-case-draft/GrafikaCaseDraft'
 import {
@@ -490,6 +491,8 @@ export default function ProjectRoute() {
           {project.review ? (
             <ProjectReview className={styles.projectDetailReview} review={project.review} />
           ) : null}
+
+          <ProjectNextSteps slug={project.slug} />
 
           <OpenLeadForm
             className={styles.projectDetailForm}

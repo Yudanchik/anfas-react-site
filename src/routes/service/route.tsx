@@ -1,6 +1,8 @@
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
 
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
+import { projectRepository } from '@/entities/project/api'
+import { getResidentialProjectExamples } from '@/entities/project/model/project-examples'
 import { serviceRepository } from '@/entities/service/api'
 import { getServiceHref } from '@/entities/service/model/services.data'
 import { formatDesignPrice } from '@/entities/service/model/design-prices'
@@ -10,6 +12,7 @@ import { OpenLeadForm } from '@/shared/ui/open-lead-form'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
 import { SplitTitle } from '@/shared/ui/split-title'
 import { ServiceIncluded } from '@/widgets/service/included'
+import { ProjectExamples } from '@/widgets/project-examples/ProjectExamples'
 import { HomeStoryIndividual } from '@/widgets/home/story-individual/ui/HomeStoryIndividual'
 import { HomeStoryPackage } from '@/widgets/home/story-package/ui/HomeStoryPackage'
 
@@ -22,7 +25,14 @@ export async function loader({ params }: LoaderFunctionArgs) {
     throw new Response('Услуга не найдена', { status: 404 })
   }
 
-  return { service }
+  const examples = getResidentialProjectExamples(await projectRepository.getAll())
+  return {
+    service,
+    projects:
+      service.id === 'design'
+        ? examples.filter((project) => project.slug === '2-murinskiy-37')
+        : examples,
+  }
 }
 
 export function meta({ data }: { data?: Awaited<ReturnType<typeof loader>> }) {
@@ -48,7 +58,7 @@ export function ErrorBoundary() {
 }
 
 export default function ServiceRoute() {
-  const { service } = useLoaderData<typeof loader>()
+  const { service, projects } = useLoaderData<typeof loader>()
   const serviceUrl = pageUrl(getServiceHref(service.slug))
   const priceFrom = service.id === 'package' ? 49000 : 55000
   const structuredData = {
@@ -66,31 +76,34 @@ export default function ServiceRoute() {
           name: 'Санкт-Петербург',
         },
         provider: { '@id': pageUrl('/#organization') },
-        offers: service.id === 'design' ? service.prices.map((rate) => ({
-          '@type': 'Offer',
-          name: rate.title,
-          priceCurrency: 'RUB',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: rate.price,
-            priceCurrency: 'RUB',
-            unitCode: 'MTK',
-            unitText: 'м²',
-          },
-          url: serviceUrl,
-        })) : {
-          '@type': 'Offer',
-          priceCurrency: 'RUB',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: priceFrom,
-            priceCurrency: 'RUB',
-            unitCode: 'MTK',
-            unitText: 'м²',
-          },
-          description: `${service.price}; срок ${service.duration}`,
-          url: serviceUrl,
-        },
+        offers:
+          service.id === 'design'
+            ? service.prices.map((rate) => ({
+                '@type': 'Offer',
+                name: rate.title,
+                priceCurrency: 'RUB',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: rate.price,
+                  priceCurrency: 'RUB',
+                  unitCode: 'MTK',
+                  unitText: 'м²',
+                },
+                url: serviceUrl,
+              }))
+            : {
+                '@type': 'Offer',
+                priceCurrency: 'RUB',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: priceFrom,
+                  priceCurrency: 'RUB',
+                  unitCode: 'MTK',
+                  unitText: 'м²',
+                },
+                description: `${service.price}; срок ${service.duration}`,
+                url: serviceUrl,
+              },
       },
       {
         '@type': 'BreadcrumbList',
@@ -157,7 +170,7 @@ export default function ServiceRoute() {
             <div className={styles.servicePage__heroStats}>
               {service.hero.stats.map((item) => (
                 <div key={item.label}>
-                  <span>{item.label}{' '}</span>
+                  <span>{item.label} </span>
                   <strong>{item.value}</strong>
                 </div>
               ))}
@@ -166,8 +179,12 @@ export default function ServiceRoute() {
 
           <aside className={styles.servicePage__heroAside}>
             <article className={styles.servicePage__heroCard}>
-              <span className={styles.servicePage__heroCardEyebrow}>{service.hero.aside.eyebrow}</span>
-              <strong className={styles.servicePage__heroCardTitle}>{service.hero.aside.title}</strong>
+              <span className={styles.servicePage__heroCardEyebrow}>
+                {service.hero.aside.eyebrow}
+              </span>
+              <strong className={styles.servicePage__heroCardTitle}>
+                {service.hero.aside.title}
+              </strong>
               <p className={styles.servicePage__heroCardText}>{service.hero.aside.text}</p>
             </article>
           </aside>
@@ -177,7 +194,9 @@ export default function ServiceRoute() {
       {service.id === 'design' ? (
         <section className={styles.servicePage__surfaceLight} aria-labelledby="design-prices-title">
           <PageWrapper>
-            <h2 id="design-prices-title" className={styles.servicePage__pricesTitle}>Стоимость дизайн-проекта</h2>
+            <h2 id="design-prices-title" className={styles.servicePage__pricesTitle}>
+              Стоимость дизайн-проекта
+            </h2>
             <dl className={styles.servicePage__prices}>
               {service.prices.map((rate) => (
                 <div key={rate.id}>
@@ -186,7 +205,10 @@ export default function ServiceRoute() {
                 </div>
               ))}
             </dl>
-            <p className={styles.servicePage__pricesNote}>Состав выбранного проекта и сроки согласуем до начала работы. Комплектацию, сопровождение и ремонт обсуждаем отдельно.</p>
+            <p className={styles.servicePage__pricesNote}>
+              Состав выбранного проекта и сроки согласуем до начала работы. Комплектацию,
+              сопровождение и ремонт обсуждаем отдельно.
+            </p>
           </PageWrapper>
         </section>
       ) : null}
@@ -199,6 +221,8 @@ export default function ServiceRoute() {
         <HomeStoryPackage service={service} tone="dark" />
       ) : null}
 
+      <ProjectExamples projects={projects} context={service.id} />
+
       <section className={styles.servicePage__surfaceLight}>
         <PageWrapper>
           <OpenLeadForm
@@ -207,10 +231,7 @@ export default function ServiceRoute() {
             defaultService={service.id}
             title={
               service.id === 'individual' ? (
-                <SplitTitle
-                  line="Обсудим индивидуальный"
-                  accent="проект вашей квартиры"
-                />
+                <SplitTitle line="Обсудим индивидуальный" accent="проект вашей квартиры" />
               ) : service.id === 'design' ? (
                 <SplitTitle line="Обсудим дизайн-проект" accent="вашей квартиры" />
               ) : (
@@ -221,8 +242,8 @@ export default function ServiceRoute() {
               service.id === 'design'
                 ? 'Оставьте имя и телефон — обсудим вашу квартиру, состав проекта, стоимость и сроки.'
                 : service.id === 'individual'
-                ? 'Оставьте имя и телефон — разберём задачу, площадь и подскажем, с чего начать дизайн-проект.'
-                : 'Оставьте имя и телефон — уточним площадь, подберём эстетику и назовём фиксированную рамку бюджета.'
+                  ? 'Оставьте имя и телефон — разберём задачу, площадь и подскажем, с чего начать дизайн-проект.'
+                  : 'Оставьте имя и телефон — уточним площадь, подберём эстетику и назовём фиксированную рамку бюджета.'
             }
             submitLabel={service.ctaLabel}
           />

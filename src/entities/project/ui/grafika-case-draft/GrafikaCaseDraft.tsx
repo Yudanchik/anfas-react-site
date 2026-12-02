@@ -13,6 +13,7 @@ import {
   type GrafikaPhoto,
 } from '@/entities/project/model/grafika-case.data'
 import { grafikaStructuredData } from '@/entities/project/model/grafika-case.seo'
+import { ProjectNextSteps } from '@/entities/project/ui/project-next-steps/ProjectNextSteps'
 import {
   isProjectContentPreview,
   canPreviewProjectContent,
@@ -424,6 +425,7 @@ export function GrafikaCaseDraft() {
           </div>
         </section>
         <div className={styles.form} id="grafika-contact">
+          <ProjectNextSteps slug="zhk-grafika" />
           <OpenLeadForm
             defaultService="individual"
             title={

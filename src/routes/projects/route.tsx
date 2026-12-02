@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react'
 import { Link, useLoaderData } from 'react-router'
 
 import { projectRepository } from '@/entities/project/api'
@@ -35,13 +34,6 @@ const projectStats = [
 export default function ProjectsRoute() {
   const { projects } = useLoaderData<typeof loader>()
   const hero = innerHeroImages.projects
-  const [showAll, setShowAll] = useState(false)
-
-  const visibleProjects = useMemo(
-    () => (showAll ? projects : projects.slice(0, 6)),
-    [projects, showAll],
-  )
-  const hasMoreProjects = projects.length > visibleProjects.length
 
   return (
     <main className={styles.projectsPage}>
@@ -59,13 +51,12 @@ export default function ProjectsRoute() {
           <div className={styles.projectsHeroCopy}>
             <p className={styles.projectsHeroEyebrow}>Реализованные проекты</p>
             <h1 className={styles.projectsHeroTitle}>
-              Пространства,{' '}
-              <br />
+              Пространства, <br />
               которые уже <em>живут</em>
             </h1>
             <p className={styles.projectsHeroLead}>
-              Здесь собраны реальные квартиры и коммерческие пространства в Санкт-Петербурге. Смотрите
-              эстетику, масштаб, материалы и то, как мы доводим интерьер до сдачи.
+              Здесь собраны реальные квартиры и коммерческие пространства в Санкт-Петербурге.
+              Смотрите эстетику, масштаб, материалы и то, как мы доводим интерьер до сдачи.
             </p>
 
             <div className={styles.projectsHeroStats}>
@@ -99,13 +90,12 @@ export default function ProjectsRoute() {
             <div className={styles.projectsIntroCopy}>
               <p className={styles.projectsEyebrow}>Живое портфолио</p>
               <h2 className={styles.projectsTitle}>
-                Проекты, которые можно{' '}
-                <br />
+                Проекты, которые можно <br />
                 разобрать <em>по решениям</em>.
               </h2>
               <p className={styles.projectsLead}>
-                От компактных студий до семейных квартир и коммерческих пространств. В каждом кейсе —
-                логика планировки, материалы, сроки и итоговый бюджет.
+                От компактных студий до семейных квартир и коммерческих пространств. В каждом кейсе
+                — логика планировки, материалы, сроки и итоговый бюджет.
               </p>
             </div>
 
@@ -119,14 +109,19 @@ export default function ProjectsRoute() {
           </div>
 
           <div className={styles.projectsGrid}>
-            {visibleProjects.map((project) => (
+            {projects.map((project) => (
               <Link
                 className={styles.projectsCard}
                 key={project.slug}
                 to={`/projects/${project.slug}/`}
               >
                 <div className={styles.projectsCardImage}>
-                  <img src={assetUrl(project.image)} alt={project.title} />
+                  <img
+                    src={assetUrl(project.image)}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <div className={styles.projectsCardBody}>
@@ -158,15 +153,6 @@ export default function ProjectsRoute() {
               </Link>
             ))}
           </div>
-
-          {hasMoreProjects ? (
-            <div className={styles.projectsMoreRow}>
-              <button className={styles.projectsMoreButton} type="button" onClick={() => setShowAll(true)}>
-                Показать ещё
-                <ArrowIcon size={16} />
-              </button>
-            </div>
-          ) : null}
         </PageWrapper>
       </section>
     </main>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Project } from '@/entities/project/model/project.types'
+import { ProjectNextSteps } from '@/entities/project/ui/project-next-steps/ProjectNextSteps'
 import {
   verkhnekamenskayaMedia as gallery,
   verkhnekamenskayaPhotos,
@@ -259,6 +260,7 @@ export function VerkhnekamenskayaCase({ project }: { project: Project }) {
           </p>
         </section>
         <div className={styles.form} id="verkh-contact">
+          <ProjectNextSteps slug={project.slug} />
           <OpenLeadForm
             defaultService="individual"
             title={
