@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 
 import { ModalTriggerButton } from '@/features/brief/ui/ModalTriggerButton'
+import { company } from '@/shared/config/company'
 import { innerHeroImages } from '@/shared/config/hero-media'
 import { createSeoMeta } from '@/shared/config/seo'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
@@ -20,7 +21,10 @@ export const meta = () =>
   })
 
 const aboutStats = [
-  { label: 'С 2012 года', value: 'ведём дизайн и ремонт в одной системе' },
+  {
+    label: `Бренд с ${company.brandFoundedYear} года`,
+    value: `команда в Петербурге с ${company.teamInSpbSinceYear} года`,
+  },
   { label: 'Одна команда', value: 'проект, материалы и реализация без разрыва' },
   { label: 'Санкт-Петербург', value: 'работаем с квартирами и частными домами' },
 ] as const
@@ -44,8 +48,7 @@ export default function AboutRoute() {
           <div className={styles.heroCopy}>
             <p className={styles.heroEyebrow}>О компании Анфас</p>
             <h1 className={styles.heroTitle}>
-              Дизайн и ремонт,{' '}
-              <br />
+              Дизайн и ремонт, <br />
               которые <em>не разваливаются на части</em>
             </h1>
             <p className={styles.heroLead}>
@@ -80,9 +83,7 @@ export default function AboutRoute() {
           <aside className={styles.heroAside}>
             <article className={styles.heroCard}>
               <span className={styles.heroCardEyebrow}>Подход Анфас</span>
-              <strong className={styles.heroCardTitle}>
-                Дизайн и стройка — в одном процессе.
-              </strong>
+              <strong className={styles.heroCardTitle}>Дизайн и стройка — в одном процессе.</strong>
               <p className={styles.heroCardText}>
                 Сначала собираем логику пространства, затем связываем её со сметой, сроками,
                 поставками и контролем на объекте.
@@ -97,9 +98,15 @@ export default function AboutRoute() {
           <div className={styles.content}>
             <h2>Кирилл и Антон</h2>
             <p>
-              Мы берём на себя дизайн и ремонт квартир в Санкт-Петербурге. Вам не нужно разбираться в
-              стройке, координировать подрядчиков и ездить на объект каждый день. Внутри Анфас проект,
-              смета, материалы и контроль качества собраны в один процесс, который легко отслеживать.
+              Бренд «Анфас» появился в {company.brandFoundedYear} году. В{' '}
+              {company.teamInSpbSinceYear} году в Санкт-Петербурге сформировалась команда для
+              реализации ремонтных проектов.
+            </p>
+            <p>
+              Мы берём на себя дизайн и ремонт квартир в Санкт-Петербурге. Вам не нужно разбираться
+              в стройке, координировать подрядчиков и ездить на объект каждый день. Внутри Анфас
+              проект, смета, материалы и контроль качества собраны в один процесс, который легко
+              отслеживать.
             </p>
           </div>
         </PageWrapper>

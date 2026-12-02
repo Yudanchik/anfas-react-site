@@ -7,9 +7,9 @@ import styles from './HomeManifesto.module.scss'
 
 const manifestoStats = [
   {
-    value: company.foundedYear,
-    label: 'год начала работы',
-    description: 'Опыт сложных проектов',
+    value: company.brandFoundedYear,
+    label: 'год появления бренда',
+    description: `Команда в Петербурге с ${company.teamInSpbSinceYear} года`,
     Icon: ColumnIcon,
   },
   {

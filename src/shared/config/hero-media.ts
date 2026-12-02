@@ -2,6 +2,7 @@ import heroBedroom from '@/assets/images/hero/hero-bedroom.webp'
 import heroDining from '@/assets/images/hero/hero-dining.webp'
 import heroKitchen from '@/assets/images/hero/hero-kitchen.webp'
 import heroLiving from '@/assets/images/hero/hero-living.webp'
+import { company } from './company'
 
 export type SharedHeroSlide = {
   image: string
@@ -17,7 +18,7 @@ export const sharedHeroSlides: ReadonlyArray<SharedHeroSlide> = [
   {
     image: heroBedroom,
     alt: 'Спокойная премиальная спальня в тёплых бежевых тонах',
-    eyebrow: 'Санкт-Петербург · с 2012 года',
+    eyebrow: `Санкт-Петербург · команда с ${company.teamInSpbSinceYear} года`,
     width: 1672,
     height: 941,
   },
