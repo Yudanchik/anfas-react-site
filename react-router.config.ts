@@ -13,6 +13,7 @@ export default {
   ssr: false,
   prerender: [
     '/',
+    ...(process.env.VITE_PROJECT_CONTENT_PREVIEW === 'true' ? ['/preview/primorskiy-kvartal'] : []),
     '/about',
     '/blog',
     '/blog/elektrika-v-kvartire-pri-remonte',

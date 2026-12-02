@@ -12,6 +12,9 @@ export default [
   route('prices/thanks', './routes/price-thanks/route.tsx'),
   route('privacy', './routes/privacy/route.tsx'),
   route('projects', './routes/projects/route.tsx'),
+  ...(process.env.NODE_ENV === 'development' || process.env.VITE_PROJECT_CONTENT_PREVIEW === 'true'
+    ? [route('preview/primorskiy-kvartal', './routes/primorskiy-preview/route.tsx')]
+    : []),
   route('projects/:slug', './routes/project/route.tsx'),
   route('services', './routes/services/route.tsx'),
   route('services/:slug', './routes/service/route.tsx'),
