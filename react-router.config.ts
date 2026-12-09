@@ -13,7 +13,9 @@ export default {
   ssr: false,
   prerender: [
     '/',
-    ...(process.env.VITE_PROJECT_CONTENT_PREVIEW === 'true' ? ['/preview/primorskiy-kvartal'] : []),
+    ...(process.env.VITE_PROJECT_CONTENT_PREVIEW === 'true'
+      ? ['/preview/primorskiy-kvartal', '/preview/korablestroiteley-19-2']
+      : []),
     '/about',
     '/blog',
     '/blog/elektrika-v-kvartire-pri-remonte',
