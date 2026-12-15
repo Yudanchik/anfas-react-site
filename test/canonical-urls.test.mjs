@@ -75,3 +75,32 @@ test('legal and thank-you pages remain excluded from indexing', () => {
     assert.ok(!urls.includes(origin + path), 'noindex page stays out of sitemap')
   }
 })
+
+test('article case links resolve to rendered sections of published projects', () => {
+  const linkedArticles = new Set()
+  for (const article of urls.filter((url) => new URL(url).pathname.startsWith('/blog/'))) {
+    for (const [tag] of htmlFor(article).matchAll(/<a\b[^>]*>/g)) {
+      const href = attr(tag, 'href')
+      if (!href?.startsWith('/projects/') || !href.includes('#')) continue
+      const { pathname, hash } = new URL(href, origin)
+      assert.ok(urls.includes(origin + pathname), href)
+      assert.ok(htmlFor(origin + pathname).includes('id="' + hash.slice(1) + '"'), href)
+      linkedArticles.add(article)
+    }
+  }
+  assert.ok(linkedArticles.size >= 8)
+})
+
+test('budget article exposes scoped project costs and a source-aware consultation form', () => {
+  const html = htmlFor(origin + '/blog/smeta-na-remont-kvartiry-iz-chego-skladyvaetsya/')
+  const section = html.match(/id="project-budgets"[\s\S]*?<\/aside>/)?.[0]
+  assert.ok(section)
+  const copy = section.replaceAll(/<[^>]*>/g, '').replaceAll(/\s+/g, ' ')
+  for (const text of ['1 961 103 ₽', '1 285 772 ₽', '5,85 млн ₽', '3,68 млн ₽', '≈ 970 000 ₽']) {
+    assert.ok(copy.includes(text), text)
+  }
+  assert.ok(section.includes('href="/projects/2-murinskiy-37/#case-budget"'))
+  assert.ok(section.includes('href="/projects/zhk-grafika/#grafika-budget"'))
+  assert.ok(section.includes('href="#article-consultation"'))
+  assert.match(html, /id="article-consultation"[\s\S]*?<form\b[\s\S]*?value="chatgpt"/)
+})

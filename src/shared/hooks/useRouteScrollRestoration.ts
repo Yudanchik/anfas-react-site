@@ -22,7 +22,8 @@ export function useRouteScrollRestoration() {
     }
   }, [])
 
-  useEffect(() => {
+  // Capture before the next page's layout effect moves the viewport.
+  useIsomorphicLayoutEffect(() => {
     const savedPositions = savedPositionsRef.current
 
     return () => {
@@ -39,16 +40,26 @@ export function useRouteScrollRestoration() {
       return
     }
 
-    if (hydratedPathRef.current === null) {
-      hydratedPathRef.current = location.pathname
+    const previousPath = hydratedPathRef.current
+    hydratedPathRef.current = location.pathname
+    const saved = savedPositionsRef.current.get(location.pathname)
+    if (navigationType === 'POP' && saved !== undefined && previousPath !== location.pathname) {
+      window.scrollTo({ top: saved, left: 0, behavior: 'instant' })
       return
     }
 
-    if (navigationType === 'POP') {
-      window.scrollTo(0, savedPositionsRef.current.get(location.pathname) ?? 0)
-      return
+    // React Router renders another document's content without a native fragment jump.
+    // Wait for that route's styles and layout before resolving the target position.
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target) {
+        const frame = window.requestAnimationFrame(() => {
+          target.scrollIntoView({ block: 'start', behavior: 'instant' })
+        })
+        return () => window.cancelAnimationFrame(frame)
+      }
     }
 
-    window.scrollTo(0, 0)
-  }, [location.pathname, navigationType])
+    if (previousPath !== null && previousPath !== location.pathname) window.scrollTo(0, 0)
+  }, [location.pathname, location.hash, navigationType])
 }

@@ -28,6 +28,7 @@
 .hero {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   min-height: 700px;
   padding: 146px 0 72px;
@@ -611,7 +612,7 @@
   }
 
   .facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .facts div:last-child {
@@ -619,7 +620,8 @@
   }
 
   .heroCopy h1 {
-    font-size: 38px;
+    font-size: clamp(29px, 8.7vw, 38px);
+    overflow-wrap: anywhere;
   }
 
   .photoGrid,

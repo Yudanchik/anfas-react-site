@@ -23,6 +23,7 @@ import {
   ArticleShare,
 } from '@/widgets/article'
 
+import { ArticleCaseStudy, budgetArticleSlug, projectNotes } from './ArticleCaseStudy'
 import styles from './ArticleRoute.module.scss'
 
 export async function loader({ params }: LoaderFunctionArgs) {
@@ -66,6 +67,8 @@ export default function ArticleRoute() {
   const serviceHref = getServiceHref(article.relatedService)
   const serviceLabel =
     article.relatedService === 'package' ? 'Пакетный ремонт' : 'Ремонт по дизайн-проекту'
+  const budgetArticle = article.slug === budgetArticleSlug
+  const hasExample = budgetArticle || Boolean(projectNotes[article.slug])
   const articleUrl = pageUrl(getArticleHref(article.slug))
   const structuredData = {
     '@context': 'https://schema.org',
@@ -139,8 +142,12 @@ export default function ArticleRoute() {
                     ),
                   },
                   {
-                    afterIndex: projectsInsertIndex,
-                    node: <ArticleProjectsPromo />,
+                    afterIndex: hasExample ? 0 : projectsInsertIndex,
+                    node: hasExample ? (
+                      <ArticleCaseStudy slug={article.slug} />
+                    ) : (
+                      <ArticleProjectsPromo />
+                    ),
                   },
                 ]}
               />
@@ -163,15 +170,24 @@ export default function ArticleRoute() {
 
           <ArticleRelated articles={suggested} />
 
-          <OpenLeadForm
-            className={styles.form}
-            defaultService={article.relatedService}
-            title={<SplitTitle line="Нужна помощь" accent="на вашем объекте?" />}
-            lead={tieRussianShortWords(
-              'Оставьте имя и телефон — обсудим задачу, подскажем формат работ и следующие шаги без лишней воды.',
-            )}
-            submitLabel="Получить консультацию"
-          />
+          <div className={styles.form} id="article-consultation">
+            <OpenLeadForm
+              defaultService={budgetArticle ? 'general' : article.relatedService}
+              title={
+                budgetArticle ? (
+                  <SplitTitle line="Обсудить смету" accent="для вашей квартиры" />
+                ) : (
+                  <SplitTitle line="Нужна помощь" accent="на вашем объекте?" />
+                )
+              }
+              lead={tieRussianShortWords(
+                budgetArticle
+                  ? 'Оставьте имя и телефон. Обсудим площадь, состояние квартиры и покупки, которые вы хотите взять на себя.'
+                  : 'Оставьте имя и телефон — обсудим задачу, подскажем формат работ и следующие шаги без лишней воды.',
+              )}
+              submitLabel="Получить консультацию"
+            />
+          </div>
         </PageWrapper>
       </section>
     </main>
