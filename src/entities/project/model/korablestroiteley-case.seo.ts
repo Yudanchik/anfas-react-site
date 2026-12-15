@@ -8,18 +8,29 @@ export const korablestroiteleyCaseTitle =
 export const korablestroiteleyCaseDescription =
   'Ремонт вторичной квартиры 65 м² в Санкт-Петербурге: перепад пола до 17 см, новая стяжка и перегородки, отказ от газа, электрика 15 кВт. 7 месяцев работ, этапы и состав бюджета.'
 
-/** Use this metadata on the final project URL after the editorial/photo review. */
-export const korablestroiteleyCaseMeta = (preview = true) =>
+type ProjectPhoto = { src: string; caption: string; width: number; height: number }
+const photoUrl = (src: string, preview: boolean) =>
+  preview ? new URL(src, 'https://dev.anfas-remont.ru').href : absoluteUrl(src)
+
+export const korablestroiteleyCaseMeta = (preview: boolean, cover: ProjectPhoto) =>
   createSeoMeta({
     title: preview ? `${korablestroiteleyCaseTitle} — предпросмотр` : korablestroiteleyCaseTitle,
     description: korablestroiteleyCaseDescription,
     path: korablestroiteleyCasePath,
     type: 'article',
+    image: photoUrl(cover.src, preview),
+    imageAlt: cover.caption,
+    imageWidth: cover.width,
+    imageHeight: cover.height,
+    imageType: 'image/webp',
     robots: preview ? 'noindex, nofollow' : 'index, follow',
   })
 
 const url = absoluteUrl(korablestroiteleyCasePath)
-export const korablestroiteleyStructuredData = {
+export const korablestroiteleyStructuredData = (
+  photos: readonly ProjectPhoto[],
+  preview = true,
+) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -29,9 +40,17 @@ export const korablestroiteleyStructuredData = {
       description: korablestroiteleyCaseDescription,
       url,
       mainEntityOfPage: url,
+      image: photos.map((photo) => ({
+        '@type': 'ImageObject',
+        contentUrl: photoUrl(photo.src, preview),
+        caption: photo.caption,
+        width: photo.width,
+        height: photo.height,
+      })),
       about: ['Капитальный ремонт квартиры', 'Перепланировка', 'Замена инженерных систем'],
       provider: { '@id': absoluteUrl('/#organization') },
-      creditText: 'Ремонт: Анфас. Дизайн-проект: сторонняя организация.',
+      creditText:
+        'Ремонт выполнила команда «Анфас». Дизайн-проект подготовила сторонняя организация.',
       locationCreated: {
         '@type': 'Place',
         name: 'Санкт-Петербург, Василеостровский район, ул. Кораблестроителей, 19, корпус 2',
@@ -55,4 +74,4 @@ export const korablestroiteleyStructuredData = {
       })),
     },
   ],
-}
+})

@@ -5,24 +5,40 @@ import {
   korablestroiteleyBudgetTotalKopecks,
   korablestroiteleyBudgetLabel,
   korablestroiteleyQuestions,
-  type KorablestroiteleyPhotoRequest,
 } from '@/entities/project/model/korablestroiteley-case.data'
 import {
   korablestroiteleyCaseMeta,
   korablestroiteleyStructuredData,
 } from '@/entities/project/model/korablestroiteley-case.seo'
 import { PageWrapper } from '@/shared/ui/page-wrapper'
-import { CaseGallery, type CaseMedia } from '@/entities/project/ui/case-media/CaseGallery'
+import { casePhotos, cover, stageMedia, toneCurves } from './photos'
+import { CaseGallery } from '@/entities/project/ui/case-media/CaseGallery'
 import base from '@/entities/project/ui/murinskiy-case-draft/MurinskiyCaseDraft.module.scss'
 import skin from '../primorskiy-preview/PrimorskiyPreview.module.scss'
 import styles from './KorablestroiteleyPreview.module.scss'
 
 export function meta() {
-  return korablestroiteleyCaseMeta(true)
+  return korablestroiteleyCaseMeta(true, cover)
 }
 
-// Original photos will replace the review slots without changing the page layout.
-const stageMedia: Readonly<Record<string, readonly CaseMedia[]>> = {}
+function PhotoTones() {
+  return (
+    <svg aria-hidden="true" width="0" height="0" className={styles.curves}>
+      <defs>
+        {Object.entries(toneCurves).map(([name, [red, green, blue]]) => (
+          <filter id={`korablestroiteley-${name}`} key={name} colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1" exponent={red} offset="0" />
+              <feFuncG type="gamma" amplitude="1" exponent={green} offset="0" />
+              <feFuncB type="gamma" amplitude="1" exponent={blue} offset="0" />
+            </feComponentTransfer>
+          </filter>
+        ))}
+      </defs>
+    </svg>
+  )
+}
+
 const roubles = (kopecks: number) =>
   new Intl.NumberFormat('ru-RU', {
     style: 'currency',
@@ -38,27 +54,51 @@ export default function KorablestroiteleyPreview() {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(korablestroiteleyStructuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(korablestroiteleyStructuredData(casePhotos)),
+        }}
       />
-      <header className={skin.hero}>
+      <PhotoTones />
+      <header className={`${skin.hero} ${styles.hero}`}>
         <PageWrapper>
-          <p className={skin.eyebrow}>Санкт-Петербург · Кораблестроителей, 19к2</p>
-          <h1>
-            Капитальный ремонт квартиры
-            <br />
-            <em>со сложными основаниями</em>
-          </h1>
-          <p className={skin.lead}>
-            Перепады пола до 17 см, неровные стены и полная замена инженерных систем. Квартира 65 м²
-            прошла путь от демонтажа до готовой отделки за 7 месяцев работ.
-          </p>
+          <div className={styles.opening}>
+            <div>
+              <p className={skin.eyebrow}>Санкт-Петербург · Василеостровский район</p>
+              <h1>
+                Капитальный ремонт квартиры <em>на Кораблестроителей, 19к2</em>
+              </h1>
+              <p className={skin.lead}>
+                За 7 месяцев мы изменили планировку квартиры площадью 65 м², выровняли пол с
+                перепадом до 17 см и перевели квартиру с газа на электричество.
+              </p>
+              <div className={base.heroActions}>
+                <a className={base.heroContact} href="#work">
+                  Смотреть этапы
+                </a>
+                <a className={base.heroLink} href="#budget">
+                  Что входит в 6,15 млн ₽
+                </a>
+              </div>
+            </div>
+            <a href="#result" className={styles.cover}>
+              <img
+                src={cover.src}
+                alt={cover.caption}
+                width={cover.width}
+                height={cover.height}
+                fetchPriority="high"
+                style={{ filter: `url(#${cover.filterId})` }}
+              />
+              <span>Результат ремонта ↓</span>
+            </a>
+          </div>
           <dl className={`${skin.facts} ${styles.facts}`}>
             <div>
               <dt>Площадь</dt>
               <dd>{facts.areaM2} м²</dd>
             </div>
             <div>
-              <dt>Продолжительность работ</dt>
+              <dt>Срок ремонта</dt>
               <dd>{facts.durationMonths} месяцев</dd>
             </div>
             <div>
@@ -73,13 +113,9 @@ export default function KorablestroiteleyPreview() {
         </PageWrapper>
       </header>
       <PageWrapper>
-        <aside className={base.notice}>
-          <strong>Кейс подготовлен для согласования</strong>
-          <p>
-            Работы на объекте завершены. Текст и бюджет собраны по вашему описанию и учёту 101. В
-            альбоме предварительно отобраны фотографии этапов; ждём оригиналы для обработки и
-            размещения. <a href="#photo-selection">Посмотреть список кадров</a>.
-          </p>
+        <aside className={styles.review}>
+          Предпросмотр · {casePhotos.length} фото из общего альбома.{' '}
+          <a href="#photo-selection">Список кадров с датами</a>
         </aside>
         <nav className={base.contents} aria-label="Содержание проекта">
           <a href="#task">Исходная задача</a>
@@ -92,26 +128,18 @@ export default function KorablestroiteleyPreview() {
         <section className={base.split} id="task">
           <div>
             <p className={skin.eyebrow}>Исходная квартира</p>
-            <h2>
-              Сначала основания.
-              <br />
-              Потом интерьер.
-            </h2>
+            <h2>Квартира в доме начала 1970-х</h2>
           </div>
           <div className={base.copy}>
             <p>
-              Это квартира во вторичном жилом фонде Василеостровского района. Дом на улице
-              Кораблестроителей, 19, корпус 2 относится к началу 1970-х. Главные сложности ремонта —
-              неудовлетворительное состояние оснований пола и стен, неровная геометрия и перепады
-              пола до 17 см.
+              На улице Кораблестроителей нам предстояло полностью переделать квартиру площадью 65
+              м². Стены были неровными, а старое основание пола пришлось разобрать. От высоты нового
+              пола зависели и дверные проёмы, и стыки покрытий в соседних помещениях.
             </p>
             <p>
-              Задача охватывала весь путь: полный демонтаж, подготовку оснований, новую стяжку,
-              перегородки, потолки, электрику, сантехнику и чистовую отделку. Планировочные решения
-              задавал проект перепланировки; интерьер — дизайн-проект сторонней организации.
-            </p>
-            <p>
-              Роль «Анфас» — реализация ремонта. Авторство стороннего дизайн-проекта сохраняется.
+              У заказчика уже были проект перепланировки и дизайн-проект сторонней организации.
+              Команда «Анфас» выполнила ремонт от демонтажа до установки чистовой сантехники и
+              освещения.
             </p>
           </div>
         </section>
@@ -126,25 +154,14 @@ export default function KorablestroiteleyPreview() {
                   <p>{stage.text}</p>
                   {'detail' in stage ? <p className={styles.detail}>{stage.detail}</p> : null}
                 </div>
-                {stageMedia[stage.id]?.length ? (
-                  <CaseGallery items={stageMedia[stage.id]} label={stage.title} contain />
-                ) : (
-                  <aside className={styles.photoSlot} aria-label={`Фотографии: ${stage.title}`}>
-                    <span>Фотографии этапа</span>
-                    <strong>{stage.photos[0].use}</strong>
-                  </aside>
-                )}
+                <CaseGallery items={stageMedia[stage.id]} label={stage.title} contain portrait />
               </article>
             ))}
           </div>
         </section>
         <section className={base.section} id="engineering">
           <p className={skin.eyebrow}>Ключевые решения</p>
-          <h2>
-            Основания и инженерия
-            <br />
-            определили весь ремонт
-          </h2>
+          <h2>Три решения для этой квартиры</h2>
           <div className={styles.solutions}>
             <article>
               <span>до 17 см</span>
@@ -174,22 +191,19 @@ export default function KorablestroiteleyPreview() {
         </section>
         <section className={base.section} id="result">
           <p className={skin.eyebrow}>Результат</p>
-          <h2>
-            Новая основа
-            <br />
-            для повседневной жизни
-          </h2>
-          <p className={base.intro}>
-            За 7 месяцев работ квартира 65 м² получила новые основания, перегородки, потолки и
-            инженерные системы. Ремонт завершён по стороннему дизайн-проекту. Качество реализации
-            здесь раскрывают и готовый интерьер, и фотографии скрытых этапов.
-          </p>
-          <div className={styles.resultSlot}>
-            <h3>Общие планы готовой квартиры</h3>
-            <p>
-              Для обложки и итоговой галереи нужны чистые общие планы кухни-гостиной и жилых комнат,
-              санузел и коридор. Выберем их из оригиналов этого объекта.
-            </p>
+          <div className={`${skin.stage} ${styles.result}`}>
+            <div>
+              <h2>Коридор и санузел</h2>
+              <p>
+                В коридоре свет идёт вдоль тёмных стеновых панелей. В санузле оттенок дерева
+                повторяется за подвесным унитазом, а зону ванны выделяет зелёная плитка.
+              </p>
+              <p className={styles.detail}>
+                Работы завершены. На части фотографий ещё видна защита, которую оставляли на время
+                монтажа.
+              </p>
+            </div>
+            <CaseGallery items={stageMedia.result} label="Коридор и санузел" contain portrait />
           </div>
         </section>
         <section className={base.section} id="budget">
@@ -248,36 +262,35 @@ export default function KorablestroiteleyPreview() {
         </section>
         <section className={`${base.section} ${styles.editorial}`} id="photo-selection">
           <p className={skin.eyebrow}>Для согласования материалов</p>
-          <h2>Какие оригиналы прислать</h2>
+          <h2>Фотографии на странице</h2>
           <p>
-            Ниже — предварительный отбор по общему альбому. Дата обозначает группу публикации в
-            альбоме, а не срок выполнения этапа. После получения файлов кадры будут обработаны в
-            одном стиле и собраны в одинаковые галереи со свайпом, точками и увеличением.
+            Здесь указаны имена файлов и даты публикации в общем альбоме. Чтобы проверить кадр,
+            перейдите к его этапу и нажмите на фото для увеличения.
           </p>
           <ol className={styles.photoRequests}>
-            {korablestroiteleyStages
-              .flatMap<KorablestroiteleyPhotoRequest>((stage) => stage.photos)
-              .map((photo) => (
+            {Object.entries(stageMedia).flatMap(([stage, photos]) =>
+              photos.map((photo, index) => (
                 <li key={photo.file}>
-                  <strong>{photo.file}</strong>
+                  <a href={stage === 'result' ? '#result' : `#stage-${stage}`}>
+                    <strong>{photo.file}</strong> · кадр {index + 1}
+                  </a>
                   <span>{photo.albumGroup}</span>
-                  <p>{photo.use}</p>
+                  <p>{photo.caption}</p>
                 </li>
-              ))}
+              )),
+            )}
           </ol>
           <p>
-            Дополнительно: общий вид квартиры до демонтажа, замер перепада пола, процесс штукатурки,
-            2–3 общих плана готовых жилых комнат и планы до/после. Для блока про отказ от газа и 15
-            кВт пригодятся подтверждения с закрытыми личными данными. Имя автора дизайн-проекта
-            добавим после уточнения.
+            Подборку можно дополнить общими планами готовых комнат, снимком открытого электрощита,
+            фотографией замера перепада и планами до и после перепланировки. Имя автора
+            дизайн-проекта уточняется.
           </p>
           <details>
             <summary>Сведения о доме и точность формулировок</summary>
             <p>
-              Справочники расходятся: ЦИАН указывает 1972 год, OpenAddress — 1970 год в карточке и
-              1972 в подробных сведениях. До сверки с техническим паспортом используем период
-              «начало 1970-х». Этажность, материал стен и серия в текст не включены из-за
-              противоречий источников.
+              ЦИАН указывает 1972 год, OpenAddress — 1970 год в карточке и 1972 в подробных
+              сведениях. До сверки с техническим паспортом используем период «начало 1970-х».
+              Этажность, материал стен и серия в текст не включены из-за противоречий источников.
             </p>
             <p>
               <a

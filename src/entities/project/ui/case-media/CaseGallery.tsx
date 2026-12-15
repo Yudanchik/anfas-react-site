@@ -2,7 +2,13 @@ import { useEffect, useRef, useState, type RefObject, type UIEvent } from 'react
 import { assetUrl } from '@/shared/lib/asset-url'
 import styles from './CaseMedia.module.scss'
 
-export type CaseMedia = { src: string; caption: string; width?: number; height?: number }
+export type CaseMedia = {
+  src: string
+  caption: string
+  width?: number
+  height?: number
+  filterId?: string
+}
 
 export function CaseGallery({
   items,
@@ -41,6 +47,7 @@ export function CaseGallery({
   useEffect(() => {
     if (!expanded) return
     const element = dialog.current
+    const pageTrack = track.current
     const triggerElement = trigger.current
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -53,14 +60,22 @@ export function CaseGallery({
       cancelAnimationFrame(frame)
       element?.close()
       document.body.style.overflow = previousOverflow
-      triggerElement?.focus()
+      if (pageTrack) {
+        pageTrack.scrollLeft = activeRef.current * pageTrack.clientWidth
+        const current = pageTrack.querySelector<HTMLButtonElement>(
+          `[data-gallery-open="${activeRef.current}"]`,
+        )
+        const focusTarget = current ?? triggerElement
+        focusTarget?.focus({ preventScroll: true })
+      }
     }
   }, [expanded])
 
   const scroll = (event: UIEvent<HTMLDivElement>) => {
     const element = event.currentTarget
-    if (element.clientWidth)
-      activate(Math.min(items.length - 1, Math.round(element.scrollLeft / element.clientWidth)))
+    if (element !== (expanded ? largeTrack.current : track.current) || !element.clientWidth) return
+    const index = Math.round(element.scrollLeft / element.clientWidth)
+    activate(Math.max(0, Math.min(items.length - 1, index)))
   }
   const goTo = (index: number) => {
     const next = Math.max(0, Math.min(items.length - 1, index))
@@ -87,6 +102,8 @@ export function CaseGallery({
             <img
               src={assetUrl(item.src)}
               alt={item.caption}
+              loading="lazy"
+              style={item.filterId ? { filter: `url(#${item.filterId})` } : undefined}
               className={styles.contain}
               draggable={false}
             />
@@ -105,6 +122,7 @@ export function CaseGallery({
               <img
                 src={assetUrl(item.src)}
                 alt={item.caption}
+                style={item.filterId ? { filter: `url(#${item.filterId})` } : undefined}
                 className={contain ? styles.contain : ''}
                 loading="lazy"
                 width={item.width ?? 1672}
@@ -156,7 +174,11 @@ export function CaseGallery({
   )
 
   return (
-    <figure className={styles.gallery} data-case-gallery={label} data-gallery-portrait={portrait || undefined}>
+    <figure
+      className={styles.gallery}
+      data-case-gallery={label}
+      data-gallery-portrait={portrait || undefined}
+    >
       {slides(track, false)}
       {controls()}
       <figcaption className={styles.caption} data-gallery-caption aria-live="polite">
