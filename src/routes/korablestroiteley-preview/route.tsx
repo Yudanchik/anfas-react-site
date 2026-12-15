@@ -265,13 +265,21 @@ export default function KorablestroiteleyPreview() {
           <h2>Фотографии на странице</h2>
           <p>
             Здесь указаны имена файлов и даты публикации в общем альбоме. Чтобы проверить кадр,
-            перейдите к его этапу и нажмите на фото для увеличения.
+            нажмите на имя файла. В галерее откроется нужный кадр. Нажмите на фото для увеличения.
           </p>
           <ol className={styles.photoRequests}>
             {Object.entries(stageMedia).flatMap(([stage, photos]) =>
               photos.map((photo, index) => (
                 <li key={photo.file}>
-                  <a href={stage === 'result' ? '#result' : `#stage-${stage}`}>
+                  <a
+                    href={stage === 'result' ? '#result' : `#stage-${stage}`}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                      const section = document.getElementById(event.currentTarget.hash.slice(1))
+                      const track = section?.querySelector<HTMLElement>('[data-gallery-track]')
+                      if (track) track.scrollLeft = index * track.clientWidth
+                    }}
+                  >
                     <strong>{photo.file}</strong> · кадр {index + 1}
                   </a>
                   <span>{photo.albumGroup}</span>
