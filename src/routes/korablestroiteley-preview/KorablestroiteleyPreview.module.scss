@@ -4,35 +4,103 @@
   }
 }
 
-.photoSlot {
-  display: flex;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 0;
-  overflow: auto;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(18px, 3vw, 36px);
-  border: 1px dashed #9b927f;
+.curves {
+  position: absolute;
+  pointer-events: none;
+}
+
+.page .hero {
+  padding: clamp(32px, 4vw, 60px) 0 42px;
+
+  h1 {
+    font-size: clamp(32px, 4.1vw, 60px);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .facts {
+    max-width: none;
+  }
+}
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+
+  p + div {
+    margin-top: 30px;
+  }
+}
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
   border-radius: 8px;
-  background: #e8e7e2;
+  background: #292b28;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 
   span {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: rgb(18 19 17 / 82%);
+    color: #fff;
     font-size: 14px;
-    color: #655b44;
   }
+}
 
-  strong {
-    margin-top: 12px;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.4;
+.review {
+  margin: 28px 0 0;
+  color: #574e3b;
+  font-size: 15px;
+  line-height: 1.6;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+}
 
-  p {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.5;
+.page .result {
+  padding-top: 0;
+  border: 0;
+}
+
+.page article[id] {
+  scroll-margin-top: 112px;
+}
+
+// Keep vertical photos intact. Use a single 16:9 window across stages.
+.page figure > [data-gallery-track] img[width='2048'] {
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.page figure > [data-gallery-track] button {
+  background: #e7e5df;
+}
+
+.page figure > figcaption {
+  height: 5.2em;
+}
+
+.page figure dialog {
+  max-width: 100vw;
+
+  [data-gallery-track] {
+    background: #191a18;
   }
 }
 
@@ -71,26 +139,6 @@
   }
 }
 
-.resultSlot {
-  margin-top: 28px;
-  padding: 32px;
-  border: 1px dashed #9b927f;
-  border-radius: 8px;
-  background: #e8e7e2;
-
-  h3 {
-    margin-bottom: 16px;
-    font-size: 25px;
-    font-weight: 500;
-  }
-
-  p {
-    max-width: 70ch;
-    font-size: 18px;
-    line-height: 1.6;
-  }
-}
-
 .questions {
   display: grid;
   gap: 28px;
@@ -109,7 +157,7 @@
   }
 }
 
-.editorial {
+.page .editorial {
   padding: 32px;
   border: 1px solid #d6bd82;
   background: #fff8e9;
@@ -158,16 +206,37 @@
 }
 
 @media (width <= 768px) {
-  .page .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .page .hero h1 {
+    font-size: clamp(26px, 7.3vw, 43px);
   }
 
+  .cover img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .page .hero .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    dt {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    dd {
+      font-size: 19px;
+    }
+  }
+
+  .opening,
   .solutions,
   .photoRequests {
     grid-template-columns: 1fr;
   }
 
-  .editorial {
+  .page .editorial {
     padding: 20px;
   }
 }
